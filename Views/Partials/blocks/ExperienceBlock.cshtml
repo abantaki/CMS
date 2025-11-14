@@ -1,0 +1,70 @@
+﻿@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Cms.Web.Common.Views
+@using Umbraco.Cms.Web.Common.PublishedModels
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels
+@inherits UmbracoViewPage<BlockListItem>
+
+@{
+    var content = (ContentModels.ExperienceBlock)Model.Content;
+
+    var title = content.Title;
+    var quote = content.Quote;
+    var description = content.Description;
+    var signatureText = content.SignatureText;
+    var signatureImage = content.SignatureImage;
+
+    var showForm = content.ShowForm;
+    var formTitle = content.FormTitle;
+    var formDescription = content.FormDescription;
+}
+<section class="experience-block">
+    <div class="container two-column">
+        <div class="left-column">
+            <h2>@title</h2>
+
+            @if (!string.IsNullOrWhiteSpace(quote))
+            {
+                <blockquote>@quote</blockquote>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(description))
+            {
+                <p>@description</p>
+            }
+
+            <div class="signature">
+                <p>@signatureText</p>
+
+                @if (signatureImage != null)
+                {
+                    <img src="@signatureImage.Url()" alt="Signature" />
+                }
+            </div>
+        </div>
+
+        @* HÖGER: Formulär om aktivt *@
+        @if (showForm)
+        {
+            <div class="right-column call-back-form">
+                <h3>@formTitle</h3>
+
+                @if (!string.IsNullOrWhiteSpace(formDescription))
+                {
+                    <p>@formDescription</p>
+                }
+
+                <form method="post">
+                    <input type="text" name="name" placeholder="Name" required />
+                    <input type="email" name="email" placeholder="Email address" required />
+                    <input type="tel" name="phone" placeholder="Phone" required />
+                    <select name="service">
+                        <option>Financial consulting</option>
+                        <option>Tax advice</option>
+                        <option>Investment planning</option>
+                    </select>
+                    <button type="submit">Submit</button>
+                </form>
+            </div>
+        }
+    </div>
+</section>
