@@ -1,0 +1,53 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem>
+
+@{
+    var content = (AboutContactBlock)Model.Content;
+}
+
+<section class="about-contact-section">
+    <div class="about-contact-inner">
+
+        <div class="contact-left">
+            @if (content.LeftImage != null)
+            {
+                <img src="@content.LeftImage?.Url()" alt="Contact image" />
+            }
+        </div>
+
+        <div class="contact-right">
+
+            <h2>@content.Title</h2>
+
+            <div class="contact-info">
+
+                <div class="contact-item">
+                    <span class="icon">📍</span>
+                    <div>
+                        <strong>@(content.AddressLabel ?? "Office location")</strong><br/>
+                        @content.OfficeLocation
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span class="icon">📞</span>
+                    <div>
+                        <strong>@(content.PhoneLabel ?? "Phone number")</strong><br/>
+                        @content.PhoneNumber
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span class="icon">✉️</span>
+                    <div>
+                        <strong>@(content.EmailLabel ?? "E-mail address")</strong><br/>
+                        @content.Email
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>

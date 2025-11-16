@@ -1,20 +1,8 @@
-﻿@using Umbraco.Cms.Core.Models.Blocks
-@using Umbraco.Cms.Web.Common.Views
-@inherits UmbracoViewPage<ContentModels.HomePage>
-@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Web.Common.PublishedModels.HomePage>
+@using Umbraco.Cms.Web.Common.PublishedModels;
 
 @{
-    Layout = "_Layout.cshtml";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-
-
-
-<!-- Rendera Block List Editor -->
-@if (Model.PageContent != null)
-{
-    foreach (var block in Model.PageContent)
-    {
-        @await Html.PartialAsync("Blocks/" + block.Content.ContentType.Alias, block)
-    }
-}
+@await Html.GetBlockListHtmlAsync(Model.PageContent)

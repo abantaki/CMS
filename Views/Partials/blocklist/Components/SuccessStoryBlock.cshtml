@@ -1,0 +1,96 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<
+Umbraco.Cms.Core.Models.Blocks.BlockListItem < ContentModels.SuccessStoryBlock >
+>
+
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+
+@{
+    var content = Model.Content;
+
+    var title = content.Value<string>("title");
+    var description = content.Value<string>("description");
+    var buttonText = content.Value<string>("buttonText");
+    var buttonLink = content.Value<IEnumerable<Umbraco.Cms.Core.Models.Link>>("buttonLink");
+
+    var teamImage = content.Value<Umbraco.Cms.Core.Models.MediaWithCrops>("teamImage");
+
+    // Stats
+    var stat1Number = content.Value<string>("stat1Number");
+    var stat1Text = content.Value<string>("stat1Text");
+
+    var stat2Number = content.Value<string>("stat2Number");
+    var stat2Text = content.Value<string>("stat2Text");
+
+    var stat3Number = content.Value<string>("stat3Number");
+    var stat3Text = content.Value<string>("stat3Text");
+
+    // Bottom image
+    var bottomImage = content.Value<Umbraco.Cms.Core.Models.MediaWithCrops>("bottomImage");
+
+    // Logos (multiple)
+    var logos = content.Value<IEnumerable<Umbraco.Cms.Core.Models.MediaWithCrops>>("logos");
+}
+
+<section class="success-story-section">
+
+    <!-- TOP CONTENT -->
+    <div class="success-top">
+        <h2>@title</h2>
+
+        @if (!string.IsNullOrWhiteSpace(description))
+        {
+            <p>@description</p>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(buttonText) && buttonLink != null && buttonLink.Any())
+        {
+            var link = buttonLink.First();
+            <a href="@link.Url" class="success-btn">@buttonText</a>
+        }
+    </div>
+
+    <!-- TEAM IMAGE -->
+    @if (teamImage != null)
+    {
+        <div class="success-team-img">
+            <img src="@teamImage.Url()" alt="Team Image" />
+        </div>
+    }
+
+    <!-- STATS -->
+    <div class="success-stats">
+        <div class="stat-box">
+            <h3>@stat1Number</h3>
+            <p>@stat1Text</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>@stat2Number</h3>
+            <p>@stat2Text</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>@stat3Number</h3>
+            <p>@stat3Text</p>
+        </div>
+    </div>
+
+    <!-- BOTTOM IMAGE -->
+    @if (bottomImage != null)
+    {
+        <div class="success-bottom-img">
+            <img src="@bottomImage.Url()" alt="Bottom image" />
+        </div>
+    }
+
+    <!-- LOGOS -->
+    @if (logos != null && logos.Any())
+    {
+        <div class="success-logos">
+            @foreach (var logo in logos)
+            {
+                <img src="@logo.Url()" alt="Client logo" />
+            }
+        </div>
+    }
+</section>

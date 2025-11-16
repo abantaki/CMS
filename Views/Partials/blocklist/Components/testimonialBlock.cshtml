@@ -1,0 +1,35 @@
+﻿@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Cms.Web.Common.PublishedModels
+@inherits UmbracoViewPage<BlockListItem>
+
+@{
+    var content = (TestimonialBlock)Model.Content;
+}
+
+<section class="testimonial-section">
+    <div class="testimonial-text">
+        <h3>@content.Title</h3>
+        <p>@content.BodyText</p>
+
+        <div class="testimonial-rating">
+            @for (int i = 0; i < (content.Rating > 0 ? content.Rating : 5); i++)
+            {
+                <span>★</span>
+            }
+
+        </div>
+
+        <p class="testimonial-author">
+            <strong>@content.AuthorName</strong><br />
+            <span>@content.AuthorRole</span><br />
+            <span>@content.AuthorCompany</span>
+        </p>
+    </div>
+
+    <div class="testimonial-image">
+        @if (content.SideImage != null)
+        {
+            <img src="@content.SideImage.Url()" alt="@content.AuthorName" />
+        }
+    </div>
+</section>

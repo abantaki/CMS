@@ -1,0 +1,48 @@
+﻿@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem>
+
+@{
+    var content = (ContentModels.TrustBlock)Model.Content;
+}
+
+<section class="trust-section">
+
+    <div class="trust-inner">
+
+        <!-- TEXT CENTER -->
+        <div class="trust-top">
+            <h2>@content.Title</h2>
+
+            @if (!string.IsNullOrWhiteSpace(content.HighlightText))
+            {
+                <h3 class="trust-highlight">@content.HighlightText</h3>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(content.Description))
+            {
+                <p>@content.Description</p>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(content.ButtonText)
+                        && content.ButtonLink != null
+                        && content.ButtonLink.Any())
+            {
+                var link = content.ButtonLink.First();
+
+                <a href="@link.Url" class="trust-btn" target="@link.Target">
+                    @content.ButtonText
+                </a>
+            }
+        </div>
+
+        <!-- IMAGE -->
+        @if (content.Image != null)
+        {
+            <div class="trust-image-wrapper">
+                <img src="@content.Image.Url()" alt="@content.Title" />
+            </div>
+        }
+
+    </div>
+
+</section>

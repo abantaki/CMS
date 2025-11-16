@@ -1,0 +1,93 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@using Umbraco.Extensions
+@inject Umbraco.Cms.Web.Common.UmbracoHelper Umbraco
+
+@{
+    var home = Umbraco.ContentAtRoot().FirstOrDefault();
+    var logo = home?.Value<Umbraco.Cms.Core.Models.MediaWithCrops>("logo");
+    var navLinks = home?.Value<IEnumerable<Umbraco.Cms.Core.Models.PublishedContent.IPublishedContent>>("navigationLinks");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Onatrix</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="~/css/style.css" />
+</head>
+<body>
+
+    <!-- ==================================
+         TOP BAR (Figma)
+    ================================== -->
+    <div class="topbar">
+        <div class="topbar-inner">
+
+            <span class="topbar-address">
+                Klarabergsviadukten 90, 111 64 Stockholm
+            </span>
+
+            <div class="topbar-icons">
+                <a href="#"><i class="icon fb"></i></a>
+                <a href="#"><i class="icon tw"></i></a>
+                <a href="#"><i class="icon in"></i></a>
+                <a href="#" class="search-icon"><i class="icon search"></i></a>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ==================================
+         HEADER + NAVIGATION
+    ================================== -->
+    <header class="site-header">
+        <div class="header-inner">
+
+            <!-- LOGO -->
+            <a href="@home?.Url()" class="logo-link">
+                @if (logo != null)
+                {
+                    <img src="@logo.MediaUrl()" alt="Onatrix logo" class="site-logo" />
+                }
+                else
+                {
+                    <span class="fallback-logo">Onatrix</span>
+                }
+            </a>
+
+
+            <!-- DYNAMIC MAIN NAV -->
+            <nav class="main-nav">
+                <ul>
+                    @if (navLinks != null)
+                    {
+                        foreach (var link in navLinks)
+                        {
+                            var isActive = link.Id == Model.Id ? "active" : "";
+                            <li class="@isActive">
+                                <a href="@link.Url()">@link.Name</a>
+                            </li>
+                        }
+                    }
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT-->
+    <main>
+        @RenderBody()
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p>&copy; @DateTime.Now.Year - Onatrix</p>
+    </footer>
+
+</body>
+</html>

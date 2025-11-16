@@ -1,0 +1,62 @@
+﻿@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Cms.Web.Common.PublishedModels
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<BlockListItem>
+
+@{
+    var content = (ExperienceBlock)Model.Content;
+}
+
+<section class="experience-section">
+    <div class="experience-inner">
+
+        <!-- LEFT CONTENT -->
+        <div class="exp-left">
+
+            <h2>@content.Title</h2>
+
+            @if (!string.IsNullOrWhiteSpace(content.Quote))
+            {
+                <blockquote class="exp-quote">
+                    @content.Quote
+                </blockquote>
+            }
+
+            <p class="exp-description">@content.Description</p>
+
+            <div class="exp-signature">
+
+                @if (content.SignatureImage != null)
+                {
+                    <img src="@content.SignatureImage.Url()" alt="Signature" class="exp-signature-img" />
+                }
+
+                <div class="exp-signature-text">
+                    @content.SignatureText
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE FORM -->
+        @if (content.ShowForm)
+        {
+            <div class="exp-right">
+                <h3>@content.FormTitle</h3>
+                <p>@content.FormDescription</p>
+
+                <form class="exp-form">
+                    <input type="text" placeholder="Your name" />
+                    <input type="text" placeholder="Phone number" />
+
+                    <select>
+                        <option>Financial consulting</option>
+                        <option>Strategy</option>
+                        <option>Tax advice</option>
+                    </select>
+
+                    <button type="button">Submit</button>
+                </form>
+            </div>
+        }
+
+    </div>
+</section>

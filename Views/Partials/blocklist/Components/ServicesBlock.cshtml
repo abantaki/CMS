@@ -1,0 +1,32 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<
+Umbraco.Cms.Core.Models.Blocks.BlockListItem <
+    Umbraco.Cms.Web.Common.PublishedModels.ServicesBlock
+>
+>
+
+@using Umbraco.Cms.Web.Common.PublishedModels
+
+@{
+    var content = Model.Content;   
+}
+
+<section class="services-section">
+    <div class="services-inner">
+
+        <div class="services-header">
+            <small>@content.Subtitle</small>
+            <h2>@content.Title</h2>
+        </div>
+
+        <div class="services-grid">
+            @foreach (var item in content.ServiceItems)
+            {
+                @await Html.PartialAsync(
+                "blocklist/Components/ServiceItem",
+                        item
+                        )
+                        }
+        </div>
+
+    </div>
+</section>

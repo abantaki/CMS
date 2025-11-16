@@ -1,0 +1,34 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem>
+@using Umbraco.Cms.Web.Common.PublishedModels
+
+@{
+    var content = (HeroBlock)Model.Content;
+}
+
+<section class="hero-section">
+    <div class="hero-inner">
+
+        <div class="hero-left">
+            <h1>@content.Title</h1>
+            <p>@content.LeadText</p>
+
+            @if (!string.IsNullOrWhiteSpace(content.ButtonText) && content.ButtonLink != null && content.ButtonLink.Any())
+            {
+                var link = content.ButtonLink.First();
+                <a class="hero-btn" href="@link.Url">@content.ButtonText</a>
+            }
+        </div>
+
+        <div class="hero-right">
+            <div class="hero-image-wrapper">
+                @if (content.Image != null)
+                {
+                    <img src="@content.Image.Url()" alt="@content.Title" />
+                }
+            </div>
+        </div>
+
+
+    </div>
+</section>
+

@@ -1,0 +1,32 @@
+﻿@using Umbraco.Cms.Core.Models.Blocks
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<BlockListItem>
+
+@{
+    var content = (AboutHeroBlock)Model.Content;
+}
+
+<section class="about-hero">
+    <div class="container about-hero__grid">
+
+        <div class="about-hero__portrait">
+            <img src="@content.PortraitImage?.Url()" alt="@content.PersonName" />
+        </div>
+
+        <div class="about-hero__content">
+
+            <blockquote class="about-hero__quote">
+                “@content.Quote”
+            </blockquote>
+
+            <div class="about-hero__body">
+                @content.BodyText
+            </div>
+
+            <div class="about-hero__author">
+                <strong>@content.PersonName</strong><br />
+                <span>@content.PersonRole</span>
+            </div>
+
+        </div>
+    </div>
+</section>

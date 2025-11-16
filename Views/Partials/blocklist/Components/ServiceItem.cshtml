@@ -1,0 +1,25 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<
+Umbraco.Cms.Core.Models.Blocks.BlockListItem <
+    Umbraco.Cms.Web.Common.PublishedModels.ServiceItem
+>
+>
+
+@using Umbraco.Cms.Web.Common.PublishedModels
+
+@{
+    var content = Model.Content;
+}
+
+<div class="service-card">
+    <div class="service-card-image">
+        @if (content.Image != null)
+        {
+            <img src="@content.Image.Url()" alt="@content.Title" />
+        }
+    </div>
+
+    <div class="service-card-content">
+        <h3>@content.Title</h3>
+        <p>@content.Description</p>
+    </div>
+</div>
